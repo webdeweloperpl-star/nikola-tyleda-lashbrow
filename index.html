@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikola Tylęda Lash &amp; Brow - Rzęsy i brwi Suwałki</title>
+  <meta name="description" content="Profesjonalna stylizacja rzęs i brwi w Suwałkach. Rzęsy 1:1, 2D, 3D, mega volume, henna pudrowa, laminacja. Umów wizytę: 510 804 250">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f8f5f1;
+      --bg-card:  #f0ebe4;
+      --accent:   #b9a88a;
+      --text:     #1a1614;
+      --muted:    rgba(26,22,20,0.55);
+      --border:   rgba(26,22,20,0.10);
+      --ff-head:  'Cormorant Garamond', serif;
+      --ff-body:  'Raleway', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+
+    .section { padding: 96px 48px; }
+
+    @media (max-width: 768px) {
+      .section { padding: 64px 24px; }
+    }
+
+    .section-label {
+      font-family: var(--ff-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--ff-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { background: #a49078; }
+    .btn-outline-light {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.60);
+      color: rgba(255,255,255,0.90);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.12); }
+
+
+    .fade {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.60s ease-out, transform 0.60s ease-out;
+    }
+    .fade.on { opacity: 1; transform: none; }
+    @keyframes cFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .cstagger { opacity: 0; }
+    .cstagger.on {
+      animation: cFadeUp 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .d1 { transition-delay: 0.10s; }
+    .d2 { transition-delay: 0.20s; }
+    .d3 { transition-delay: 0.30s; }
+    .d4 { transition-delay: 0.40s; }
+    .d5 { transition-delay: 0.50s; }
+
+    /* === NAV === */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 72px;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      transition: background 0.35s, box-shadow 0.35s;
+    }
+    .nav.scrolled {
+      background: rgba(248,245,241,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-monogram {
+      font-family: var(--ff-head);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.95);
+      transition: color 0.35s;
+    }
+    .nav.scrolled .nav-monogram { color: var(--accent); }
+    .nav-name {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.80);
+      transition: color 0.35s;
+    }
+    .nav.scrolled .nav-name { color: var(--text); }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: rgba(255,255,255,1); }
+    .nav.scrolled .nav-links a { color: rgba(26,22,20,0.60); }
+    .nav.scrolled .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border: 1px solid rgba(255,255,255,0.50);
+      color: rgba(255,255,255,0.90);
+      transition: all 0.25s;
+    }
+    .nav-cta:hover { background: rgba(255,255,255,0.12); }
+    .nav.scrolled .nav-cta { border-color: var(--accent); color: var(--accent); }
+    .nav.scrolled .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 28px; height: 28px;
+      cursor: pointer;
+      background: none; border: none; padding: 0;
+    }
+    .burger span { display: block; height: 1.5px; background: rgba(255,255,255,0.90); transition: all 0.30s; }
+    .nav.scrolled .burger span { background: var(--text); }
+    .burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mmenu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0; bottom: 0;
+      background: var(--bg);
+      z-index: 490;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .mmenu.open { display: flex; }
+    .mmenu-cta {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 22px 0;
+      width: 80%;
+      text-align: center;
+      color: var(--bg);
+      background: var(--accent);
+      margin-bottom: 16px;
+    }
+    .mmenu a:not(.mmenu-cta) {
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(26,22,20,0.65);
+      padding: 20px 0;
+      width: 80%;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .burger { display: flex; }
+    }
+
+    /* === HERO === */
+    .hero {
+      position: relative;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.30) 0%,
+        rgba(0,0,0,0.72) 28%,
+        rgba(0,0,0,0.72) 72%,
+        rgba(0,0,0,0.45) 100%
+      );
+    }
+    @media (min-width: 769px) {
+      .hero-overlay {
+        background: radial-gradient(
+          ellipse 52% 75% at center,
+          rgba(0,0,0,0.80) 0%,
+          rgba(0,0,0,0.48) 55%,
+          rgba(0,0,0,0.08) 100%
+        );
+      }
+    }
+    .hero-text { position: relative; z-index: 2; padding: 0 24px; max-width: 680px; margin-top: 30px; }
+    .hero-label {
+      font-family: var(--ff-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      animation: heroUp 0.70s ease-out 0.10s both;
+    }
+    .hero-h1 {
+      font-family: var(--ff-head);
+      font-size: clamp(42px, 6vw, 74px);
+      font-weight: 400;
+      line-height: 1.10;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.80);
+      animation: heroUp 0.70s ease-out 0.30s both;
+    }
+    .hero-sub {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 36px;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.70);
+      animation: heroUp 0.70s ease-out 0.50s both;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      animation: heroUp 0.70s ease-out 0.70s both;
+    }
+    @keyframes heroUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mob-br { display: none; }
+    @media (max-width: 768px) {
+      .mob-br { display: block; }
+      .hero-h1 { font-size: 36px; }
+      .hero-btns { flex-direction: column; align-items: stretch; }
+      .hero-btns .btn { text-align: center; }
+    }
+
+    /* === O NIKOLI === */
+    .about { background: var(--bg); }
+    .about-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 80px; align-items: center; }
+    .about-text { flex: 1; }
+    .about-text h2 {
+      font-family: var(--ff-head);
+      font-size: clamp(36px, 4vw, 54px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .about-text p { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 16px; }
+    .about-text p:last-of-type { margin-bottom: 0; }
+    .about-img {
+      flex: 0 0 360px;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-placeholder { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--accent); opacity: 0.45; }
+    .about-placeholder-monogram { font-family: var(--ff-head); font-size: 80px; font-weight: 300; line-height: 1; }
+    .about-placeholder-label { font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+    @media (max-width: 900px) {
+      .about-inner { flex-direction: column; gap: 40px; }
+      .about-img { flex: unset; width: 100%; max-width: 340px; align-self: center; }
+    }
+
+    /* === USŁUGI === */
+    .services { background: var(--bg-card); }
+    .services-header { text-align: center; margin-bottom: 56px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+    .services-header h2 { font-family: var(--ff-head); font-size: clamp(36px, 4vw, 54px); font-weight: 400; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .svc-card {
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+    .svc-card.svc-on { opacity: 1; transform: none; }
+    .svc-img { height: 240px; overflow: hidden; }
+    .svc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.50s ease; }
+    .svc-img .img-flipped { transform: rotate(180deg); }
+    .svc-card:hover .svc-img img { transform: scale(1.04); }
+    .svc-card:hover .svc-img .img-flipped { transform: rotate(180deg) scale(1.04); }
+    .svc-body { padding: 32px 28px; flex: 1; display: flex; flex-direction: column; }
+    .svc-num { font-family: var(--ff-head); font-size: 48px; font-weight: 300; color: var(--accent); opacity: 0.40; line-height: 1; margin-bottom: 12px; }
+    .svc-title { font-family: var(--ff-head); font-size: 24px; font-weight: 500; margin-bottom: 10px; }
+    .svc-desc { font-size: 14px; color: var(--muted); line-height: 1.65; flex: 1; }
+    .svc-price { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: var(--accent); }
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .svc-img { height: 220px; }
+    }
+
+    /* === CENNIK === */
+    .pricing { background: var(--bg); }
+    .pricing-header { text-align: center; margin-bottom: 48px; }
+    .pricing-header h2 { font-family: var(--ff-head); font-size: clamp(36px, 4vw, 54px); font-weight: 400; margin-bottom: 8px; }
+    .pricing-header p { font-size: 14px; color: var(--muted); }
+    .pricing-inner { max-width: 780px; margin: 0 auto; }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 32px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1;
+      padding: 14px 24px;
+      font-family: var(--ff-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+    .tab-btn:hover:not(.active) { color: var(--text); }
+    .tab-panel[hidden] { display: none; }
+    .price-cols-head {
+      display: grid;
+      grid-template-columns: 1fr 110px 110px;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .price-cols-head span { font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: right; }
+    .price-cols-head span:first-child { text-align: left; }
+    .price-group-label { font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin: 28px 0 12px; }
+    .price-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.60s ease-out, transform 0.60s ease-out;
+    }
+    .price-item.on { opacity: 1; transform: none; }
+    .price-item-3col { grid-template-columns: 1fr 110px 110px; }
+    .price-name { font-size: 14px; font-weight: 400; color: var(--text); }
+    .price-val { font-size: 14px; font-weight: 500; color: var(--text); text-align: right; }
+    @media (max-width: 768px) {
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: none; gap: 8px; overflow-x: visible; margin-bottom: 24px; }
+      .tab-btn { border: 1px solid var(--border); border-bottom: none; background: var(--bg-card); text-align: center; white-space: normal; padding: 12px 8px; font-size: 11px; }
+      .tab-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+      .price-cols-head { grid-template-columns: 1fr 86px 86px; }
+      .price-item-3col { grid-template-columns: 1fr 86px 86px; }
+      .price-val { font-size: 13px; }
+    }
+
+    /* === OPINIE === */
+    .reviews { background: var(--bg-card); }
+    .reviews-header { text-align: center; margin-bottom: 48px; }
+    .reviews-header h2 { font-family: var(--ff-head); font-size: clamp(36px, 4vw, 54px); font-weight: 400; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .review-card { background: var(--bg); border: 1px solid var(--border); padding: 40px 36px; display: flex; flex-direction: column; }
+    .review-stars { color: var(--accent); font-size: 14px; letter-spacing: 3px; margin-bottom: 20px; }
+    .review-text { font-family: var(--ff-head); font-style: italic; font-size: 18px; line-height: 1.60; color: var(--text); flex: 1; margin-bottom: 24px; }
+    .review-author { font-family: var(--ff-body); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 900px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review-card { padding: 28px; }
+    }
+
+    /* === KONTAKT === */
+    .contact { background: var(--bg); }
+    .contact-header { text-align: center; margin-bottom: 56px; }
+    .contact-header h2 { font-family: var(--ff-head); font-size: clamp(36px, 4vw, 54px); font-weight: 400; margin-bottom: 8px; }
+    .contact-header p { font-size: 14px; color: var(--muted); }
+    .contact-inner { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .contact-block {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 28px 32px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .contact-block:hover { border-color: var(--accent); background: var(--bg); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(185,168,138,0.16); }
+    .contact-block-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-block-icon svg { fill: var(--bg); width: 20px; height: 20px; }
+    .contact-block-label { font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .contact-block-value { font-family: var(--ff-head); font-size: 22px; font-weight: 400; line-height: 1.2; }
+    .contact-address { padding: 24px 32px; border: 1px solid var(--border); background: var(--bg-card); display: flex; align-items: center; gap: 20px; }
+    .contact-address-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-address-icon svg { fill: var(--bg); width: 20px; height: 20px; }
+    .contact-address-label { font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .contact-address-value { font-family: var(--ff-head); font-size: 20px; font-weight: 400; color: var(--text); line-height: 1.3; }
+    @media (max-width: 768px) {
+      .contact-block, .contact-address { padding: 22px 24px; }
+      .contact-block-value { font-size: 19px; }
+      .contact-address-value { font-size: 17px; }
+    }
+
+    /* === FOOTER === */
+    .footer { background: #1c1814; padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-name { font-family: var(--ff-head); font-size: 18px; font-weight: 400; color: rgba(255,255,255,0.82); }
+    .footer-right { display: flex; align-items: center; gap: 24px; }
+    .footer-copy { font-family: var(--ff-body); font-size: 12px; color: rgba(255,255,255,0.50); }
+    .footer-link { font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.58); border: 1px solid rgba(255,255,255,0.22); padding: 8px 18px; transition: color 0.25s, border-color 0.25s; }
+    .footer-link:hover { color: rgba(255,255,255,0.90); border-color: rgba(255,255,255,0.48); }
+    @media (max-width: 768px) {
+      .footer { flex-direction: column; gap: 20px; text-align: center; padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-monogram">NT</span>
+    <span class="nav-name">Nikola Tylęda · Lash &amp; Brow</span>
+  </a>
+  <div class="nav-links">
+    <a href="#uslugi">Usługi</a>
+    <a href="#cennik">Cennik</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#kontakt" class="nav-cta">Umów wizytę</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mmenu" id="mmenu">
+  <a href="#kontakt" class="mmenu-cta" onclick="closeMenu()">Umów wizytę</a>
+  <a href="#uslugi" onclick="closeMenu()">Usługi</a>
+  <a href="#cennik" onclick="closeMenu()">Cennik</a>
+  <a href="#kontakt" onclick="closeMenu()">Kontakt</a>
+</div>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="./cos2.jpg" alt="Stylizacja rzęs i brwi - Nikola Tylęda">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <p class="hero-label">Lash &amp; Brow · Suwałki</p>
+    <h1 class="hero-h1">Rzęsy i brwi, które zachwycają</h1>
+    <p class="hero-sub">Precyzyjna stylizacja dopasowana do kształtu<br class="mob-br"> Twoich oczu i Twojego stylu życia</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn btn-primary">Umów wizytę</a>
+      <a href="#cennik" class="btn btn-outline-light">Zobacz cennik</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- O NIKOLI -->
+<section class="section about">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label fade d1">O właścicielce</p>
+      <h2 class="fade d2">Witaj, jestem Nikola</h2>
+      <p class="fade d3">Jestem stylistką rzęs i brwi z pasją do precyzji i detalu. W moim gabinecie przy ul. Chłodnej w Suwałkach każda klientka otrzymuje pełną uwagę i stylizację dopasowaną indywidualnie do kształtu jej oczu.</p>
+      <p class="fade d4">Specjalizuję się w stylizacji rzęs metodami 1:1, 2D, 3D, 4D, mega volume oraz wet look, a także w pielęgnacji i stylizacji brwi henną pudrową i laminacją. Zależy mi na tym, żebyś wychodziła z gabinetu zadowolona i piękna.</p>
+    </div>
+    <div class="about-img fade d3">
+      <img src="./nikola.jpg" alt="Nikola Tylęda" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+    </div>
+  </div>
+</section>
+
+
+<!-- USŁUGI -->
+<section class="section services" id="uslugi">
+  <div class="services-header">
+    <p class="section-label fade">Specjalizacje</p>
+    <h2 class="fade d1">Moje usługi</h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="svc-card">
+      <div class="svc-img">
+        <img src="./cos3.jpg" alt="Stylizacja rzęs">
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">01</div>
+        <div class="svc-title">Stylizacja rzęs</div>
+        <p class="svc-desc">Nowa aplikacja lub uzupełnienie rzęs metodą 1:1, 2D, 3D, 4D, mega volume, wet look oraz wispy. Efekt dopasowany do kształtu oka i Twojego stylu życia.</p>
+        <div class="svc-price">od 110 zł</div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-img">
+        <img src="./brwirzesy.png" alt="Stylizacja brwi">
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">02</div>
+        <div class="svc-title">Stylizacja brwi</div>
+        <p class="svc-desc">Regulacja z geometrią, farbowanie, henna pudrowa. Precyzyjnie wyprofilowane brwi podkreślają wyraz oczu i nadają twarzy symetrii.</p>
+        <div class="svc-price">od 30 zł</div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-img">
+        <img src="./cos.jpg" alt="Laminacja brwi" class="img-flipped">
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">03</div>
+        <div class="svc-title">Laminacja &amp; Henna</div>
+        <p class="svc-desc">Laminacja z geometrią i regulacją dla pięknie ułożonych brwi na tygodnie. Henna pudrowa daje efekt wypełnionych, naturalnych brwi o głębszym kolorze.</p>
+        <div class="svc-price">od 80 zł</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CENNIK -->
+<section class="section pricing" id="cennik">
+  <div class="pricing-header fade">
+    <p class="section-label">Cennik</p>
+    <h2>Przejrzysty cennik</h2>
+    <p>Rzęsy: nowa aplikacja / uzupełnienie do 3,5 tygodnia</p>
+  </div>
+  <div class="pricing-inner">
+
+    <div class="tabs fade d2" role="tablist">
+      <button class="tab-btn active" data-tab="tab-rzasy" role="tab" aria-selected="true">Rzęsy</button>
+      <button class="tab-btn" data-tab="tab-brwi" role="tab" aria-selected="false">Brwi</button>
+    </div>
+
+    <div class="tab-panel" id="tab-rzasy" role="tabpanel">
+      <div class="price-cols-head fade d3">
+        <span>Efekt</span>
+        <span>Nowa</span>
+        <span>Uzupełn.</span>
+      </div>
+      <div class="price-item price-item-3col">
+        <span class="price-name">1:1</span>
+        <span class="price-val">140 zł</span>
+        <span class="price-val">110 zł</span>
+      </div>
+      <div class="price-item price-item-3col">
+        <span class="price-name">2D</span>
+        <span class="price-val">160 zł</span>
+        <span class="price-val">130 zł</span>
+      </div>
+      <div class="price-item price-item-3col">
+        <span class="price-name">3D</span>
+        <span class="price-val">180 zł</span>
+        <span class="price-val">150 zł</span>
+      </div>
+      <div class="price-item price-item-3col">
+        <span class="price-name">4D</span>
+        <span class="price-val">200 zł</span>
+        <span class="price-val">170 zł</span>
+      </div>
+      <div class="price-item price-item-3col">
+        <span class="price-name">Mega volume</span>
+        <span class="price-val">220 zł</span>
+        <span class="price-val">190 zł</span>
+      </div>
+      <div class="price-item price-item-3col">
+        <span class="price-name">Wet look</span>
+        <span class="price-val">180 zł</span>
+        <span class="price-val">150 zł</span>
+      </div>
+      <div class="price-item price-item-3col">
+        <span class="price-name">Wispy / niestandardowy efekt</span>
+        <span class="price-val">190 zł</span>
+        <span class="price-val">160 zł</span>
+      </div>
+      <p class="price-group-label">Pozostałe</p>
+      <div class="price-item">
+        <span class="price-name">Ściągnięcie rzęs</span>
+        <span class="price-val">40 zł</span>
+      </div>
+      <div class="price-item">
+        <span class="price-name">Farbowanie rzęs</span>
+        <span class="price-val">20 zł</span>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-brwi" role="tabpanel" hidden>
+      <div class="price-item">
+        <span class="price-name">Regulacja z geometrią</span>
+        <span class="price-val">30 zł</span>
+      </div>
+      <div class="price-item">
+        <span class="price-name">Farbką z regulacją i geometrią</span>
+        <span class="price-val">70 zł</span>
+      </div>
+      <div class="price-item">
+        <span class="price-name">Henna pudrowa z regulacją i geometrią</span>
+        <span class="price-val">80 zł</span>
+      </div>
+      <div class="price-item">
+        <span class="price-name">Laminacja z regulacją i geometrią</span>
+        <span class="price-val">100 zł</span>
+      </div>
+      <div class="price-item">
+        <span class="price-name">Laminacja z geometrią, regulacją i farbką</span>
+        <span class="price-val">120 zł</span>
+      </div>
+      <div class="price-item">
+        <span class="price-name">Depilacja twarzy woskiem (damska / męska)</span>
+        <span class="price-val">20 zł / partia</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- OPINIE -->
+<section class="section reviews">
+  <div class="reviews-header">
+    <p class="section-label fade">Opinie</p>
+    <h2 class="fade d1">Co mówią klientki</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade d2">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"Polecam z całego serca. Rzęsy zrobione perfekcyjnie, dokładnie takie jak chciałam. Nikola naprawdę słucha i doradza najlepszy efekt dla kształtu oka."</p>
+      <div class="review-author">Karolina M.</div>
+    </div>
+    <div class="review-card fade d3">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"Henna pudrowa to najlepszy zabieg jaki zrobiłam. Brwi wyglądają naturalnie i pięknie przez kilka tygodni. Gabinet czysty, miła atmosfera, profesjonalizm na każdym kroku."</p>
+      <div class="review-author">Martyna K.</div>
+    </div>
+    <div class="review-card fade d4">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"Laminacja brwi u Nikoli to coś niesamowitego. Efekt trwał znacznie dłużej niż się spodziewałam. Na pewno wrócę i polecam wszystkim znajomym z Suwałk!"</p>
+      <div class="review-author">Ola W.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- KONTAKT -->
+<section class="section contact" id="kontakt">
+  <div class="contact-header">
+    <p class="section-label fade">Kontakt</p>
+    <h2 class="fade d1">Umów wizytę</h2>
+    <p class="fade d2">Zadzwoń lub napisz na Facebooku</p>
+  </div>
+  <div class="contact-inner">
+
+    <a href="tel:510804250" class="contact-block cstagger">
+      <div class="contact-block-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-block-label">Telefon</div>
+        <div class="contact-block-value">510 804 250</div>
+      </div>
+    </a>
+
+    <a href="https://www.facebook.com/p/Nikola-Ty%C5%82%C4%99da-lashbrow-61572478281115/" target="_blank" rel="noopener" class="contact-block cstagger">
+      <div class="contact-block-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-block-label">Facebook</div>
+        <div class="contact-block-value">Nikola Tylęda lash&amp;brow</div>
+      </div>
+    </a>
+
+    <div class="contact-address cstagger">
+      <div class="contact-address-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-address-label">Adres gabinetu</div>
+        <div class="contact-address-value">ul. Chłodna 5 lok. 1, piętro 1<br>16-400 Suwałki</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-name">Lash &amp; Brow</div>
+  <span class="footer-copy">© 2026 Nikola Tylęda</span>
+</footer>
+
+
+<script>
+  const nav    = document.getElementById('nav');
+  const burger = document.getElementById('burger');
+  const mmenu  = document.getElementById('mmenu');
+  function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 40 || mmenu.classList.contains('open')); }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mmenu.classList.toggle('open');
+    updateNav();
+  });
+  function closeMenu() {
+    burger.classList.remove('open');
+    mmenu.classList.remove('open');
+    updateNav();
+  }
+
+  const fadeObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); fadeObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.10 });
+  document.querySelectorAll('.fade').forEach(el => fadeObs.observe(el));
+
+  const cstaggerEls = Array.from(document.querySelectorAll('.cstagger'));
+  let cstaggerDone = false;
+  if (cstaggerEls[0]) {
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !cstaggerDone) {
+        cstaggerDone = true;
+        cstaggerEls.forEach((el, i) => {
+          el.style.animationDelay = (0.6 + i * 0.55) + 's';
+          el.classList.add('on');
+        });
+      }
+    }, { threshold: 0.10 }).observe(cstaggerEls[0]);
+  }
+
+  document.querySelectorAll('.svc-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.12) + 's';
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) el.classList.add('svc-on');
+    }, { threshold: 0.08 }).observe(el);
+  });
+
+  function animatePriceItems(panel, baseDelay) {
+    panel.querySelectorAll('.price-item').forEach((el, i) => {
+      el.classList.remove('on');
+      el.style.transitionDelay = (baseDelay + i * 0.10) + 's';
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.tab-panel').forEach(p => p.hidden = true);
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const panel = document.getElementById(btn.dataset.tab);
+      panel.hidden = false;
+      animatePriceItems(panel, 0);
+    });
+  });
+
+  new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      const active = document.querySelector('.tab-panel:not([hidden])');
+      animatePriceItems(active, 0.50);
+    }
+  }, { threshold: 0.15 }).observe(document.querySelector('.pricing'));
+</script>
+</body>
+</html>
